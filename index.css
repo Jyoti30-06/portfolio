@@ -1,0 +1,16 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-[#080810] text-slate-300 font-sans antialiased overflow-x-hidden}
+h1,h2,h3{@apply font-display text-white}
+:focus-visible{@apply outline outline-2 outline-cyan-300 outline-offset-4}
+@layer components{
+.glass{@apply rounded-2xl border border-white/10 bg-white/[.04] backdrop-blur-xl transition hover:border-violet-400/50 hover:shadow-[0_0_40px_-12px_#8b5cf6]}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5}
+.primary{@apply btn text-white bg-gradient-to-r from-violet-600 to-blue-600 hover:shadow-[0_0_30px_-4px_#7c3aed]}
+.ghost{@apply btn border border-white/20 text-white hover:border-cyan-300/70 hover:bg-white/5}
+.chip{@apply rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1 text-xs text-violet-200}
+}
+.grid-bg{background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at top,#000,transparent 75%)}
+.orb{@apply absolute rounded-full blur-[110px] opacity-25;animation:float 14s ease-in-out infinite}
+@keyframes float{50%{transform:translate(40px,-40px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb{animation:none}}
